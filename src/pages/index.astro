@@ -1,20 +1,138 @@
 ---
+import BaseHead from '../layout/baseHead.astro';
+
 import Header from '../component/header.astro';
 import Footer from '../component/footer.astro';
+
+import BasicLayout from '../layout/basicLayout.astro';
 ---
 
-<html lang="en">
+<html lang="ja">
 	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<link rel="stylesheet" href="https://unpkg.com/terminal.css@0.7.4/dist/terminal.min.css" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<BaseHead/>
+		<title>cometlake.net</title>
 	</head>
 	<body>
 		<Header/>
+		<main class="container profile-page">
+			<article class="terminal-card profile-card" aria-labelledby="profile-name">
+				<header style="text-align: left;">profile</header>
+				<div class="profile-content">
+					<div class="profile-identity">
+						<div class="profile-avatar" aria-hidden="true">sk<span>_</span></div>
+						<div>
+							<p class="profile-label">Hello, world.</p>
+							<h1 id="profile-name">sakimori</h1>
+							<p class="profile-handle">@sakimori / cometlake.net</p>
+						</div>
+					</div>
+
+					<!-- 紹介文は仮のテキストです。自由に差し替えてください。 -->
+					<p class="profile-bio">
+						こんにちは、sakimoriです。<br />
+						つくったものや、日々の学びをこのサイトに残していきます。
+					</p>
+
+					<hr />
+					<dl class="profile-details">
+						<div>
+							<dt>Website</dt>
+							<dd><a href="/">cometlake.net</a></dd>
+						</div>
+						<div>
+							<dt>Built with</dt>
+							<dd>Astro / Terminal CSS</dd>
+						</div>
+					</dl>
+				</div>
+			</article>
+		</main>
+		<BasicLayout>
+			<p>Hello, world.</p>
+		</BasicLayout>
+
 		<Footer/>
 	</body>
 </html>
+
+<style>
+	.profile-page {
+		padding-block: clamp(2rem, 7vw, 5rem);
+	}
+
+	.profile-card {
+		max-width: 620px;
+		margin-inline: auto;
+	}
+
+	.profile-card > header {
+		padding-inline: 1.5rem;
+		text-align: left;
+	}
+
+	.profile-card > .profile-content {
+		padding: clamp(1.25rem, 4vw, 2rem);
+	}
+
+	.profile-identity {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+	}
+
+	.profile-avatar {
+		display: grid;
+		grid-template-columns: auto auto;
+		place-content: center;
+		flex-shrink: 0;
+		width: 88px;
+		height: 88px;
+		border: 1px solid var(--font-color);
+		background: var(--block-background-color);
+		font-size: 1.75rem;
+		font-weight: 700;
+	}
+
+	.profile-avatar span {
+		color: var(--primary-color);
+	}
+
+	.profile-label,
+	.profile-handle {
+		margin: 0;
+		color: var(--secondary-color);
+	}
+
+	.profile-identity h1 {
+		margin: 0.35rem 0;
+		padding: 0;
+		font-size: 1.75rem;
+	}
+
+	.profile-bio {
+		margin: 2rem 0;
+		line-height: 1.9;
+	}
+
+	.profile-details {
+		margin: 1.5rem 0 0;
+	}
+
+	.profile-details > div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		margin-top: 0.75rem;
+	}
+
+	.profile-details dt {
+		min-width: 10ch;
+		color: var(--secondary-color);
+		font-weight: 400;
+	}
+
+	.profile-details dd {
+		margin: 0;
+	}
+</style>
